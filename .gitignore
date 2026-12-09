@@ -1,0 +1,88 @@
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+*.tfplan
+crash.log
+crash.*.log
+
+# Credenciales y archivos privados
+.env
+.env.*
+!.env.example
+.aws/
+.lab-private/
+kubeconfig
+*.pem
+
+# Dependencias y paquetes
+node_modules/
+lambda-packages/
+# Archivos adicionales de Terraform
+terraform.tfstate.d/
+*.tfstate*
+*.tfplan
+.terraformrc
+terraform.rc
+
+# Credenciales y configuraciones privadas
+*.key
+*.pfx
+*.p12
+*.ppk
+kubeconfig*
+runtime*.json
+credentials
+credentials.json
+secret.yaml
+secrets.yaml
+
+# Paquetes generados
+*.zip
+__pycache__/
+*.pyc
+.venv/
+
+# Archivos temporales de Office y Windows
+~$*
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# Archivos privados de pruebas
+Datos para pruebas.docx
+idempotency_result*.json
+*.event.json
+
+# Evidencias y documentación pendientes de revision
+04_Evidencias/
+01_Documentacion/
+05_Presentacion/
+
+
+# Respaldos y archivos temporales
+/-Pattern
+*.bak
+backup_antes_diseno/
+
+# Versiones anteriores de automatizacion
+/03_Infraestructura/scripts/cleanmarket-lab.ps1
+/03_Infraestructura/scripts/cleanmarket-lab-v2.ps1
+/03_Infraestructura/scripts/cleanmarket-lab-v3.ps1
+
+# Scripts auxiliares de desarrollo
+/03_Infraestructura/scripts/corregir-revision-eft.ps1
+/03_Infraestructura/scripts/crear-bloque-5.ps1
+/03_Infraestructura/scripts/recuperar-bloques-3-4.ps1
+/03_Infraestructura/scripts/migrar-s3-eft*.ps1
+
+# Evidencia pendiente de revision
+/E_S3_01_Frontend_Objetos_Publicados.png
+
+
+# Configuraciones locales pendientes de sanitizar
+/02_Codigo/desarrolloappEFT/S3Frontend/js/config.js
+/02_Codigo/desarrolloappEFT/docker-compose.yml
+

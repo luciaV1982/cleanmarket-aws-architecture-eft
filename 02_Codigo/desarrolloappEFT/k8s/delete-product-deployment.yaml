@@ -1,0 +1,90 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: delete-product
+  namespace: cleanmarket
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: delete-product
+  template:
+    metadata:
+      labels:
+        app: delete-product
+    spec:
+      topologySpreadConstraints:
+      - maxSkew: 1
+        topologyKey: topology.kubernetes.io/zone
+        whenUnsatisfiable: DoNotSchedule
+        labelSelector:
+          matchLabels:
+            app: delete-product
+      containers:
+      - name: delete-product
+        image: <ACCOUNT_ID>.dkr.ecr.us-east-1.amazonaws.com/cleanmarket-delete-product:latest
+        ports:
+        - containerPort: 3004
+        env:
+        - name: PORT
+          value: '3004'
+        - name: DB_HOST
+          valueFrom:
+            configMapKeyRef:
+              name: cleanmarket-config
+              key: DB_HOST
+        - name: DB_NAME
+          valueFrom:
+            configMapKeyRef:
+              name: cleanmarket-config
+              key: DB_NAME
+        - name: DB_PORT
+          valueFrom:
+            configMapKeyRef:
+              name: cleanmarket-config
+              key: DB_PORT
+        - name: DB_USER
+          valueFrom:
+            secretKeyRef:
+              name: cleanmarket-secret
+              key: DB_USER
+        - name: DB_PASS
+          valueFrom:
+            secretKeyRef:
+              name: cleanmarket-secret
+              key: DB_PASS
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 3004
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        resources:
+          requests:
+            cpu: 100m
+            memory: 128Mi
+          limits:
+            cpu: 250m
+            memory: 256Mi
+        lifecycle:
+          preStop:
+            exec:
+              command:
+              - sh
+              - -c
+              - sleep 15
+      terminationGracePeriodSeconds: 45
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: delete-product
+  namespace: cleanmarket
+spec:
+  selector:
+    app: delete-product
+  ports:
+  - port: 3004
+    targetPort: 3004
+  type: ClusterIP
+
