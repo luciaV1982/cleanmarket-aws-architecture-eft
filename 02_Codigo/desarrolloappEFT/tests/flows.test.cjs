@@ -1,4 +1,4 @@
-const {test}=require('node:test');
+﻿const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const vm=require('node:vm');
 const fs=require('node:fs');
@@ -72,9 +72,10 @@ test('expiration, input validation and concurrent cart change',async()=>{
 });
 test('frontend uses configured API Gateway base for products, cart and orders',async()=>{
   const urls=[];
-  const c={window:{CLEANMARKET_CONFIG:{apiBase:'https://example.execute-api.us-east-1.amazonaws.com/prod/',serverlessEnabled:true}},localStorage:{getItem:()=> 'user1'},document:{addEventListener(){}},console,fetch:async url=>{urls.push(url);return {ok:true,text:async()=>JSON.stringify({})};}};
+  const c={window:{CLEANMARKET_CONFIG:{apiBase:'https://example.execute-api.us-east-1.amazonaws.com/prod/',productsBase:'https://example.execute-api.us-east-1.amazonaws.com/prod/',serverlessEnabled:true}},localStorage:{getItem:()=> 'user1'},document:{addEventListener(){}},console,fetch:async url=>{urls.push(url);return {ok:true,text:async()=>JSON.stringify({})};}};
   vm.createContext(c);vm.runInContext(fs.readFileSync(path.join(__dirname,'../S3Frontend/js/app.js'),'utf8'),c);
   await vm.runInContext("Promise.all(['/api/products','/api/cart','/api/orders/ORD-x'].map(p=>request(p)))",c);
   assert(urls.every(u=>u.startsWith('https://example.execute-api.us-east-1.amazonaws.com/prod/api/')));
   assert(urls.every(u=>!/:300[1-4]/.test(u)));
 });
+
