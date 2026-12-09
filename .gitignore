@@ -86,3 +86,4 @@ backup_antes_diseno/
 /02_Codigo/desarrolloappEFT/S3Frontend/js/config.js
 /02_Codigo/desarrolloappEFT/docker-compose.yml
 
+*.bak_*
